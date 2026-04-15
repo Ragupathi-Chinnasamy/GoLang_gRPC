@@ -1,0 +1,36 @@
+version: v1
+
+plugins:
+  # GO
+  - plugin: go
+    out: gen/go
+    opt:
+      - paths=source_relative
+
+  - plugin: go-grpc
+    out: gen/go
+    opt:
+      - paths=source_relative
+
+  # gRPC Gateway
+  - plugin: grpc-gateway
+    out: gen/go
+    opt:
+      - paths=source_relative
+
+  # OpenAPI (Swagger)
+  - plugin: openapiv2
+    out: gen/openapi
+    opt:
+      - allow_merge=true
+      - merge_file_name=api
+      - use_go_templates=true
+      - openapi_naming_strategy=simple
+
+  # JS (optional example)
+  - plugin: buf.build/protocolbuffers/js
+    out: gen/js
+
+  # Dart (example)
+  - plugin: buf.build/protocolbuffers/dart
+    out: gen/dart

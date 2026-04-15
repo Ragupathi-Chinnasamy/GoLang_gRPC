@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package calculator.v1;
+
+option go_package = "grpc-demo/gen/go/calculator;calculatorpb";
+
+import "google/api/annotations.proto";
+
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
+  host: "localhost:8080"
+  schemes: HTTP
+};
+
+/// Calculator service handles arithmetic operations
+service CalculatorService {
+
+  /// Adds two integers
+  rpc Add (AddRequest) returns (AddResponse) {
+    option (google.api.http) = {
+      post: "/v1/calculator/add"
+      body: "*"
+    };
+  }
+}
+
+/// Request for Add
+message AddRequest {
+  /// First number
+  int32 a = 1;
+
+  /// Second number
+  int32 b = 2;
+}
+
+/// Response for Add
+message AddResponse {
+  /// Result of addition
+  int32 result = 1;
+}
